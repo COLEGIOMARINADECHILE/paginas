@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Centro de gestión">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f7f9fd">
+  <meta name="description" content="Plataformas curriculares, de evaluación y de gestión del Colegio Marina de Chile, Concepción.">
+  <title>Centro de gestión | Colegio Marina de Chile</title>
+  <link rel="icon" href="assets/insignia.png">
+  <link rel="preload" href="assets/jakarta.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="movil.css">
+  <script src="instalar.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="catalogo.js" defer></script>
+  <script src="iconos.js" defer></script>
+  <script src="datos.js" defer></script>
+  <script src="portal.js" defer></script>
+  <script src="administrar.js" defer></script>
+</head>
+<body>
+  <a href="#plataformas" class="skip">Ir a las plataformas</a>
+  <header class="mast">
+    <div class="container top">
+      <a class="identity" href="https://colegiomarinadechile.cl/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio del Colegio Marina de Chile">
+        <span class="crest"><img src="assets/insignia.png" width="475" height="599" alt=""></span>
+        <span>Colegio Marina de Chile<small>En el saber está la libertad</small></span>
+      </a>
+      <nav aria-label="Principal">
+        <button id="home" aria-label="Inicio" aria-pressed="true"><i data-i="House"></i><span>Inicio</span></button>
+        <button id="favorites" aria-label="Favoritos" aria-pressed="false"><i data-i="Star"></i><span>Favoritos</span></button>
+        <button id="install"><i data-i="Download"></i><span>Instalar</span></button>
+        <button class="admin" id="admin" aria-label="Administrar"><i data-i="LockKeyhole"></i><span>Administrar</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="title">
+      <div class="school-scene">
+        <img id="heroImage" width="2172" height="724" src="assets/frontis-chile.webp" fetchpriority="high" alt="Dos estudiantes leen frente al Colegio Marina de Chile y su bandera chilena.">
+        <svg class="sky" aria-hidden="true" viewBox="0 0 2172 724" preserveAspectRatio="none">
+          <defs>
+            <path id="nube" d="M0 62 Q9 42 32 45 Q51 8 90 27 C111 -14 175 -4 182 34 Q218 21 233 47 Q258 45 271 62Z"/>
+            <clipPath id="cielo">
+              <path d="M1048 0H1290V42L1338 32 1364 84 1425 94 1470 150 1503 128 1540 143 1526 214 1460 187 1410 208 1394 223 1340 218 1260 212 1236 168 1190 135 1110 125 1070 171 1048 176Z"/>
+              <path d="M1748 0H1822L1874 66 1908 65 1940 100 2007 130 1913 125 1858 144 1798 184 1764 136 1723 113Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#cielo)">
+            <g class="nubes-fondo"><use href="#nube" x="1054" y="44"/><use href="#nube" x="1650" y="57"/></g>
+            <g class="nubes-cerca"><use href="#nube" transform="translate(1248 94) scale(.95)"/><use href="#nube" transform="translate(1788 73) scale(.72)"/></g>
+          </g>
+        </svg>
+      </div>
+      <svg class="sky-extension" viewBox="0 0 620 270" preserveAspectRatio="none" aria-hidden="true">
+        <g class="nubes-suaves"><use href="#nube" transform="translate(292 14) scale(.68)"/><use href="#nube" transform="translate(35 199) scale(.82)"/></g>
+        <g class="nubes-lejos"><use href="#nube" transform="translate(505 116) scale(.64)"/><use href="#nube" transform="translate(-97 -12) scale(.76)"/></g>
+      </svg>
+      <button class="motion" id="cloudControl" aria-label="Pausar avión y nubes" title="Pausar avión y nubes">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path id="cloudIcon" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+      </button>
+      <svg class="vuelo" viewBox="0 0 188 92" aria-hidden="true" focusable="false" fill="none">
+        <defs>
+          <path id="ruta" d="M5 79 C42 79 87 57 72 36 C57 15 29 54 70 56 C101 58 119 30 155 20"/>
+          <mask id="rastro"><use href="#ruta" stroke="var(--white)" stroke-width="7" id="recorrido"/></mask>
+        </defs>
+        <use href="#ruta" mask="url(#rastro)" stroke="var(--trail)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 7"/>
+        <g id="avion" transform="translate(155 20) rotate(-15)">
+          <path fill="var(--wing-shadow)" d="M-6 1 L-9 15 L1 6 L21 0Z"/>
+          <path fill="var(--plane)" d="M-18 -12 L21 0 L-6 2 Z"/>
+          <path fill="var(--plane-edge)" d="M-6 2 L21 0 L-9 15 L-3 5Z"/>
+          <path fill="var(--white)" d="M-3 5 L21 0 L-1 15Z"/>
+        </g>
+      </svg>
+      <div class="welcome">
+        <h1 id="title">Centro de <span>gestión</span></h1>
+        <p>Herramientas para nuestra comunidad educativa.</p>
+        <form id="searchForm" role="search">
+          <i data-i="Search"></i>
+          <label class="visually-hidden" for="query">Buscar plataformas y recursos</label>
+          <input id="query" type="search" placeholder="Buscar una plataforma…" maxlength="120" autocomplete="off" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+          <button type="button" class="icon-btn" id="clear" aria-label="Borrar búsqueda" hidden><i data-i="X"></i></button>
+        </form>
+      </div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="plataformas" aria-labelledby="heading">
+      <div class="section-title">
+        <h2 id="heading">Plataformas</h2><span id="count" aria-live="polite"></span>
+        <div class="mode" role="group" aria-label="Vista">
+          <button id="grid" aria-label="Vista de tarjetas" title="Vista de tarjetas" aria-pressed="true"><i data-i="LayoutGrid"></i></button>
+          <button id="list" aria-label="Vista de lista" title="Vista de lista" aria-pressed="false"><i data-i="List"></i></button>
+        </div>
+      </div>
+      <div id="filters" role="group" aria-label="Filtrar por categoría"></div>
+      <label class="area-picker"><i data-i="Folders"></i><select id="area" aria-label="Filtrar por categoría"></select></label>
+      <div class="catalog" id="catalog"></div>
+      <section class="empty" id="empty" hidden>
+        <span id="emptyIcon"></span><h3 id="emptyTitle"></h3><p id="emptyText"></p>
+        <button class="btn" id="reset">Ver todas las plataformas</button>
+      </section>
+      <noscript><p>Activa JavaScript para buscar y administrar las plataformas. También puedes <a href="https://sites.google.com/andaliensur.cl/gestion/p%C3%A1gina-principal">visitar el portal original</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="container">
+    <div><span>Colegio Marina de Chile, Concepción</span>
+      <a href="https://colegiomarinadechile.cl/" target="_blank" rel="noopener noreferrer">Sitio del colegio <i data-i="ExternalLink"></i></a>
+    </div>
+  </footer>
+  <dialog id="details" aria-labelledby="detailTitle"></dialog>
+  <dialog id="panel" aria-labelledby="panelTitle"></dialog>
+  <dialog id="installGuide" aria-labelledby="installTitle">
+    <form method="dialog">
+      <img src="assets/icon-180.png" width="74" height="74" alt="">
+      <h2 id="installTitle">Instalar Centro de gestión</h2>
+      <p id="localWarning" hidden>Esta vista es un archivo local. Para instalar la aplicación, abre la dirección HTTPS del portal publicado en GitHub Pages.</p>
+      <div id="systems">
+        <section id="iphone"><h3>iPhone y iPad</h3><p>En Safari, toca <b>Compartir</b> y luego <b>Agregar a Inicio</b>. Activa <b>Abrir como app web</b> si aparece y toca <b>Agregar</b>.</p></section>
+        <section id="android"><h3>Android</h3><p>En Chrome, abre el menú <b>⋮</b>, elige <b>Agregar a la pantalla principal</b> y pulsa <b>Instalar</b> o <b>Crear acceso directo</b>.</p></section>
+      </div>
+      <p id="computer">En el computador, busca el ícono de instalación en la barra de direcciones de Chrome o Edge.</p>
+      <div class="actions"><button class="btn" autofocus>Entendido</button></div>
+    </form>
+  </dialog>
+  <dialog id="ask" aria-labelledby="askTitle">
+    <form method="dialog">
+      <h2 id="askTitle"></h2><p id="askText"></p>
+      <div class="actions"><button class="btn secondary" value="no" autofocus>Cancelar</button><button class="btn danger" id="confirm" value="yes">Eliminar</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
