@@ -1,6 +1,8 @@
 'use strict';
 (() => {
   const panel=$('panel');
+  let activation=/^#activar=([a-f0-9]{64})$/.exec(location.hash)?.[1]||'';
+  if(activation)history.replaceState(null,'',location.pathname+location.search);
   const icons={CalendarDays:'Calendario',UsersRound:'Personas',ClipboardCheck:'Pauta',Lightbulb:'Idea',
     Presentation:'Aula',FileCheck2:'Evaluación',NotebookPen:'Guía',CalendarClock:'Reserva',ClipboardList:'Lista',
     BookOpenCheck:'Libro de clases',FolderOpen:'Carpeta',LibraryBig:'Biblioteca',GraduationCap:'Educación',
@@ -51,36 +53,48 @@
     offset=0;
     if(!PortalDB.shared){manage();return}
     show(top('Acceso de administración')+`<form id="login" class="fields">
-      <p>Ingresa la clave de administración para modificar el catálogo compartido.</p>
+      <p>${activation?'Ingresa la clave inicial. Luego deberás crear tu clave personal antes de editar.':'Ingresa la clave de administración. Para el primer ingreso, abre Primer acceso.html desde tu carpeta privada.'}</p>
       <label>Clave de administración<input type="password" id="secret" autocomplete="current-password" maxlength="150" required></label>
       ${message()}<button class="btn" type="submit">${icon('LockKeyhole')}Ingresar</button></form>`);
     $('secret').focus();
     $('login').onsubmit=e=>{
       e.preventDefault();
       const value=$('secret').value;
-      run(async()=>{const r=await PortalDB.login(value);secret=value;canChangePassword=r.canChangePassword;useRecord(r);manage()});
+      run(async()=>{
+        const r=await PortalDB.login(value,activation);
+        if(r.mustChange){
+          if(!activation)throw new Error('Abre el archivo privado de primer acceso.');
+          secret=value;password(true);return;
+        }
+        activation='';secret=value;canChangePassword=r.canChangePassword;useRecord(r);manage();
+      });
     };
   }
-  function password(){
+  function password(initial=false){
     const help='<p>En Apps Script, abre Configuración del proyecto → Propiedades de la secuencia de comandos. Edita únicamente CLAVE_ADMIN y guarda una clave de 16 a 150 caracteres. Después vuelve a ingresar al portal.</p>';
-    if(!canChangePassword){
+    if(!initial&&!canChangePassword){
       show(top('Cambiar clave',true)+'<div class="fields">'+help+'<p>Para cambiarla aquí mismo, actualiza Code.gs y publica una nueva versión en la implementación existente.</p>'+button('back','Volver','ChevronLeft')+'</div>');
       return;
     }
-    show(top('Cambiar clave',true)+`<form id="passwordForm" class="fields">
-      <p>La nueva clave reemplazará a la anterior para todos los administradores. Guarda tu copia en privado.</p>
-      <label>Clave actual<input id="currentKey" type="password" autocomplete="current-password" maxlength="150" required></label>
+    show(top(initial?'Crea tu clave personal':'Cambiar clave',!initial)+`<form id="passwordForm" class="fields">
+      <p>${initial?'Debes cambiar la clave inicial antes de administrar el portal. Elige una frase larga y guárdala en un lugar seguro.':'La nueva clave reemplazará a la anterior para todos los administradores. Guarda tu copia en privado.'}</p>
+      ${initial?'':'<label>Clave actual<input id="currentKey" type="password" autocomplete="current-password" maxlength="150" required></label>'}
       <label>Nueva clave (16 a 150 caracteres)<input id="newKey" type="password" autocomplete="new-password" minlength="16" maxlength="150" required></label>
       <label>Repite la nueva clave<input id="repeatKey" type="password" autocomplete="new-password" minlength="16" maxlength="150" required></label>
       ${message()}<button type="submit" class="btn">${icon('LockKeyhole')}Guardar nueva clave</button></form>`);
-    $('currentKey').focus();
+    $(initial?'newKey':'currentKey').focus();
     $('passwordForm').onsubmit=e=>{
       e.preventDefault();
-      const current=$('currentKey').value,next=$('newKey').value;
+      const current=initial?secret:$('currentKey').value,next=$('newKey').value;
       if(next!==$('repeatKey').value)return feedback('Las claves nuevas no coinciden.',true);
       if(next===current||next.trim()!==next||next.length<16)return feedback('Usa una clave distinta de al menos 16 caracteres, sin espacios en los extremos.',true);
       run(async()=>{
-        await PortalDB.changePassword(current,next);
+        await PortalDB.changePassword(current,next,initial?activation:'');
+        if(initial){
+          activation='';secret='';enter();
+          feedback('Clave guardada en Google. Ingresa con tu nueva clave para administrar el portal.');
+          return;
+        }
         secret=next;offset=0;
         manage('Clave actualizada. Actualiza también tu copia privada. La clave anterior dejó de funcionar.');
       });
@@ -95,7 +109,7 @@
       ${PortalDB.shared&&!revision?button('seed','Publicar catálogo inicial','CloudCheck',''):''}
       <div class="toolbar">${button('add','Nueva plataforma','Plus','')}${button('cover','Portada','ImagePlus')}</div>
       <div id="records">${data.items.map((p,i)=>`<div class="record" draggable="true" data-key="${p.id}">
-        <button type="button" data-do="picture" title="Cambiar imagen" aria-label="Cambiar imagen de ${esc(p.title)}" data-theme="${theme(p)}" class="mini">${p.image?`<img draggable="false" src="${esc(p.image)}" alt="">`:icon('ImagePlus')}</button><span class="name">${esc(p.title)}</span>
+        <button type="button" data-do="picture" title="Cambiar imagen" aria-label="Cambiar imagen de ${esc(p.title)}" data-theme="${theme(p)}" class="mini">${p.image?`<img draggable="false" src="${esc(mediaPath(p.image))}" alt="">`:icon('ImagePlus')}</button><span class="name">${esc(p.title)}</span>
         <div class="tools">${[['up','Subir','ChevronUp',i===0],['down','Bajar','ChevronDown',i===data.items.length-1],['edit','Editar','Pencil'],['delete','Eliminar','Trash2']].map(([act,txt,svg,disabled])=>`<button class="icon-btn" data-do="${act}" title="${txt}" aria-label="${txt} ${esc(p.title)}" ${disabled?'disabled':''}>${icon(svg)}</button>`).join('')}</div>
         </div>`).join('')||'<p>Agrega una plataforma o importa una copia.</p>'}</div>
       <div class="toolbar">${button('export','Exportar copia','Download')}${button('import','Importar copia','Upload')}</div>
@@ -153,7 +167,7 @@
     return `<div class="field"><label for="photo">${cover?'Imagen de portada':'Imagen de la plataforma (opcional)'}</label>
       <input type="file" accept="image/jpeg,image/png,image/webp" id="photo">
       <p class="subtle">JPG, PNG o WebP de hasta 12 MB.${cover?' Se mostrará a la derecha del texto en PC y debajo en celulares.':' Para un buen encuadre, elige una foto horizontal con el tema en el centro.'}</p>
-      <img class="preview" id="preview" alt="Vista previa" ${current?`src="${esc(current)}"`:'hidden'}>
+      <img class="preview" id="preview" alt="Vista previa" ${current?`src="${esc(mediaPath(current))}"`:'hidden'}>
       ${defaultImage?`<button type="button" class="text-link" id="useDefault">${icon('RotateCcw')}Usar foto predeterminada</button>`:''}
       ${current?`<label class="inline"><input type="checkbox" id="removeImage">${cover?'Volver a la ilustración de la comunidad':'Quitar imagen'}</label>`:''}
       </div>`;
@@ -164,7 +178,7 @@
       if(objectUrl)URL.revokeObjectURL(objectUrl);
       $('photo').value='';
       $('preview').dataset.restored=defaultImage;
-      $('preview').src=defaultImage;$('preview').hidden=false;
+      $('preview').src=mediaPath(defaultImage);$('preview').hidden=false;
       if($('removeImage'))$('removeImage').checked=false;
       $('showImage').checked=true;editing=true;
     };
@@ -276,4 +290,5 @@
     }
   };
   $('admin').onclick=enter;
+  if(activation&&PortalDB.shared)enter();
 })();

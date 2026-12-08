@@ -25,7 +25,9 @@ let cat='Todas',stars=false,rows=false,loading=false;
 const setPressed=(el,v)=>el.setAttribute('aria-pressed',v);
 const getItem=id=>data.items.find(p=>p.id===id);
 const theme=p=>themes[p.category];
-const toolsFor=p=>`<span class="subject" data-theme="${p.icon==='Lightbulb'?'yellow':theme(p)}">${p.showImage&&p.image?`<img src="${esc(p.image)}" alt="" decoding="async">`:icon(p.icon)}</span>`;
+// Mantiene compatibles las referencias guardadas en Google y en las copias anteriores.
+const mediaPath=src=>src.replace(/^assets\/(original-\d+\.jpg)$/,'$1');
+const toolsFor=p=>`<span class="subject" data-theme="${p.icon==='Lightbulb'?'yellow':theme(p)}">${p.showImage&&p.image?`<img src="${esc(mediaPath(p.image))}" alt="" decoding="async">`:icon(p.icon)}</span>`;
 const tag=p=>`<span class="tag" data-theme="${theme(p)}">${esc(p.category)}</span>`;
 const visit=(p,big=false)=>`<a class="${big?'btn':'open'}" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(p.title)} en otra pestaña">${big?'Abrir plataforma':'Abrir'} ${icon('ExternalLink')}</a>`;
 function starButton(p){
@@ -86,7 +88,7 @@ function useRecord(record){
   ({data,revision}=record);
   const hero=$('heroImage');
   hero.closest('.hero').classList.toggle('custom',!!data.cover);
-  hero.src=data.cover||'assets/frontis-chile.webp';
+  hero.src=mediaPath(data.cover)||'frontis-chile.webp';
   hero.alt=data.cover?'':'Dos estudiantes leen frente al Colegio Marina de Chile y su bandera chilena.';
   filters();render();notice('');
 }
@@ -106,7 +108,7 @@ function toggleFavorite(id) {
 function details(p) {
   const dlg=$('details');
   dlg.innerHTML=`<div class="dialog-top">${tag(p)}<button class="icon-btn" data-close aria-label="Cerrar">${icon('X')}</button></div>
-  ${p.image?`<img class="detail-image" referrerpolicy="no-referrer" alt="" src="${esc(p.image)}">`:''}
+  ${p.image?`<img class="detail-image" referrerpolicy="no-referrer" alt="" src="${esc(mediaPath(p.image))}">`:''}
   <h2 id="detailTitle">${esc(p.title)}</h2><p class="description">${esc(p.description)}</p>
   <div class="actions">${visit(p,true)}</div>`;
   dlg.querySelector('[data-close]').onclick=()=>dlg.close();

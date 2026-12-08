@@ -1,12 +1,12 @@
 'use strict';
 // Aislar los recursos de otros proyectos alojados bajo el mismo usuario de GitHub Pages.
 const prefix='centro-mc:'+self.registration.scope+':';
-const version=prefix+'v2';
+const version=prefix+'v3';
 const files=['index.html','config.js','datos.js','portal.js','administrar.js','instalar.js','iconos.js',
   'catalogo.js','portal.css','movil.css','base.css','tokens.css','panel.css','manifest.webmanifest',
-  'assets/jakarta.ttf','assets/frontis-chile.webp','assets/insignia.png','assets/icon-180.png',
-  'assets/icon-192.png','assets/icon-512.png','assets/maskable-512.png',
-  ...Array.from({length:13},(_,i)=>'assets/original-'+(i+1)+'.jpg')];
+  'jakarta.ttf','frontis-chile.webp','insignia.png','icon-180.png',
+  'icon-192.png','icon-512.png','maskable-512.png',
+  ...Array.from({length:13},(_,i)=>'original-'+(i+1)+'.jpg')];
 const absolute=file=>new URL(file,self.registration.scope).href;
 const allowed=new Set(files.map(absolute));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

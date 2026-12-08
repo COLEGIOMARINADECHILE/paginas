@@ -9,7 +9,7 @@
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./panel.css");
-@font-face {font-family:"Plus Jakarta Sans";src:url("assets/jakarta.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face {font-family:"Plus Jakarta Sans";src:url("jakarta.ttf") format("truetype");font-weight:200 800;font-display:swap}
 :root {
  --font-body:"Plus Jakarta Sans",system-ui,sans-serif; --font-display:var(--font-body);
  --display-weight:800; --tracking-display:-.035em; --container:1304px; --gutter:52px;

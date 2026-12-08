@@ -65,14 +65,15 @@ const PortalDB = (() => {
     return check(raw?JSON.parse(raw):{revision:0});
   }
   async function load(){return shared ? check(await request()) : localRead()}
-  async function login(secret){
+  async function login(secret,activation=''){
     if(!shared)return localRead();
-    const response=await request({action:'login',secret});
+    const response=await request({action:'login',secret,activation});
+    if(response.mustChange===true)return {mustChange:true};
     return {...check(response),canChangePassword:response.canChangePassword===true};
   }
-  async function changePassword(secret,newSecret){
+  async function changePassword(secret,newSecret,activation=''){
     if(!shared)throw new Error('Conecta el portal con Google para cambiar la clave.');
-    const response=await request({action:'changePassword',secret,newSecret});
+    const response=await request({action:activation?'activate':'changePassword',secret,newSecret,activation});
     if(response.changed!==true)throw new Error('Google no confirmó el cambio. Comprueba CLAVE_ADMIN en Apps Script.');
   }
   async function save(data,revision,secret){
